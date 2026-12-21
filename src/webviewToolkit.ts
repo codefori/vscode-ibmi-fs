@@ -216,7 +216,44 @@ const footer = /*html*/`
     window.addEventListener("message", (event) => {
       const message = event.data;
       
-      console.log('[Message Received]:', JSON.stringify(message));
+      // refreshStatic carries the whole page markup: not worth logging at every refresh
+      console.log('[Message Received]:', message.command === 'refreshStatic' ? message.command : JSON.stringify(message));
+
+      // Auto-refresh patches the table rows on its own (updateTable); this brings the rest of
+      // the page in step with the same data: the tab badges, and the panels holding no table
+      // (detail panels). A panel is replaced only when its text changed, so an unchanged one
+      // keeps its scroll position and selection.
+      if (message.command === 'refreshStatic' && typeof message.html === 'string') {
+        const tabs = document.querySelector('vscode-tabs');
+        const template = document.createElement('template');
+        template.innerHTML = message.html;
+        const freshTabs = template.content.querySelector('vscode-tabs');
+        if (!tabs || !freshTabs) {
+          return;
+        }
+        const children = (element, tag) => Array.from(element.children).filter(child => child.localName === tag);
+        const text = element => element.textContent.replace(/\\s+/g, ' ').trim();
+
+        const headers = children(tabs, 'vscode-tab-header');
+        const freshHeaders = children(freshTabs, 'vscode-tab-header');
+        const panels = children(tabs, 'vscode-tab-panel');
+        const freshPanels = children(freshTabs, 'vscode-tab-panel');
+        if (headers.length !== freshHeaders.length || panels.length !== freshPanels.length) {
+          return;
+        }
+
+        headers.forEach((header, index) => {
+          if (text(header) !== text(freshHeaders[index])) {
+            header.innerHTML = freshHeaders[index].innerHTML;
+          }
+        });
+        panels.forEach((panel, index) => {
+          if (!panel.querySelector('.container[id^="fast-table-"]') && text(panel) !== text(freshPanels[index])) {
+            panel.innerHTML = freshPanels[index].innerHTML;
+          }
+        });
+        return;
+      }
       
       // Handle saveStateForRestore command - save current tab and set restore flag
       if (message.command === 'saveStateForRestore') {

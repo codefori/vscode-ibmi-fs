@@ -31,6 +31,7 @@
   "command.refreshObject.title": "Aggiorna oggetto",
   "command.refreshWrkactjob.title": "Aggiorna lavori attivi",
   "command.refreshWrkjob.title": "Aggiorna informazioni lavoro",
+  "command.refreshWrkmsgw.title": "Aggiorna lavori in attesa di risposta",
   "command.refreshWrksbs.title": "Aggiorna sottosistemi",
   "command.refreshWrksplf.title": "Aggiorna spool file",
   "command.refreshWrkusrjob.title": "Aggiorna lavori utente",
@@ -66,6 +67,7 @@
   "command.uploadSavf.title": "Carica Save File",
   "command.wrkactjob.title": "Lavora con lavori attivi",
   "command.wrkjob.title": "Lavora con lavoro",
+  "command.wrkmsgw.title": "Lavora con i lavori in attesa di risposta",
   "command.wrksbs.title": "Lavora con i sottosistemi",
   "command.wrksplf.title": "Lavora con spool file",
   "command.wrkusrjob.title": "Lavora con lavori utente",
@@ -75,6 +77,7 @@
   "config.quickStartMenu.items.description": "Testo secondario facoltativo mostrato accanto all'etichetta.",
   "config.quickStartMenu.items.icon": "Nome codicon facoltativo (senza `$()`), es. `server-process`.",
   "config.quickStartMenu.items.label": "Testo mostrato per questa voce di menu.",
+  "config.waitingMessageQueues.description": "Code messaggi, nel formato `LIBRERIA/NOME`, in cui **Lavora con i lavori in attesa di risposta** cerca il messaggio che ogni lavoro in MSGW sta aspettando, oltre a `QSYS/QSYSOPR`, che viene sempre letta. Le code che non esistono o non sono leggibili vengono saltate con un avviso.",
   "description": "File system per IBM i",
   "displayName": "IBM i FS"
 }

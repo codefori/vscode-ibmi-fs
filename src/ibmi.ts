@@ -106,7 +106,7 @@ const rowActionWebviews = new Set<Webview>();
  * Whether the base extension renders row actions itself (context menu, double click).
  * Older releases ignore `rowActions`, so the actions are rendered as buttons instead.
  */
-function supportsRowActions(): boolean {
+export function supportsRowActions(): boolean {
   return typeof (loadBase()?.frontendTables as any)?.generateFastTableRowAction === 'function';
 }
 
@@ -185,13 +185,61 @@ export function generateDetailTable(options: DetailTableOptions & {
 }
 
 /**
+ * CSS that shrinks the header (title + subtitle) and the search bar of every fast table,
+ * leaving more room for the rows: smaller title with the subtitle on the same line, search
+ * field without its caption and frame. Added to every table by {@link generateFastTable}.
+ *
+ * The base extension scopes its rules under the container's id, `#fast-table-<tableId>`,
+ * and the id isn't known when the table is generated without a `tableId` (it comes from a
+ * counter of the base extension): so the container is matched by its id prefix, and the
+ * declarations are `!important` to win over the more specific id selectors.
+ */
+const COMPACT_FAST_TABLE_STYLES = `
+    .container[id^="fast-table-"] {
+      padding: 10px 16px !important;
+    }
+    .container[id^="fast-table-"] > .header {
+      display: flex !important;
+      align-items: baseline !important;
+      flex-wrap: wrap !important;
+      gap: 4px 16px !important;
+      margin-bottom: 8px !important;
+      padding: 6px 12px !important;
+    }
+    .container[id^="fast-table-"] > .header h1 {
+      margin: 0 !important;
+      font-size: 1.25em !important;
+    }
+    .container[id^="fast-table-"] > .header .info {
+      margin-top: 0 !important;
+    }
+    .container[id^="fast-table-"] > .search-bar {
+      margin-bottom: 8px !important;
+      padding: 0 !important;
+      background: none !important;
+      border: none !important;
+    }
+    /* The caption stays for screen readers: the field is still labelled */
+    .container[id^="fast-table-"] > .search-bar .search-bar-label {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+    }
+`;
+
+/**
  * Generate a complete HTML page with a FAST Element table via the base extension's frontendTables API
  * @param options - Table configuration options; `rowActions` become context menu entries,
  * or buttons in a trailing Actions column when the base extension predates them
  * @returns Complete HTML page string
  */
 export function generateFastTable<T>(options: FastTableOptions<T> & { rowActions?: RowActions<T> }): string {
-  return loadBase()!.frontendTables.generateFastTable(applyRowActions<T, typeof options>(options));
+  const styled = { ...options, customStyles: `${options.customStyles ?? ''}${COMPACT_FAST_TABLE_STYLES}` };
+  return loadBase()!.frontendTables.generateFastTable(applyRowActions<T, typeof styled>(styled));
 }
 
 /**

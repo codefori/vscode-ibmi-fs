@@ -31,6 +31,7 @@
   "command.refreshObject.title": "オブジェクトを更新",
   "command.refreshWrkactjob.title": "アクティブ・ジョブを更新",
   "command.refreshWrkjob.title": "ジョブ情報を更新",
+  "command.refreshWrkmsgw.title": "応答待ちのジョブを更新",
   "command.refreshWrksbs.title": "サブシステムを更新",
   "command.refreshWrksplf.title": "スプール・ファイルを更新",
   "command.refreshWrkusrjob.title": "ユーザー・ジョブを更新",
@@ -66,6 +67,7 @@
   "command.uploadSavf.title": "セーブ・ファイルをアップロード",
   "command.wrkactjob.title": "アクティブ・ジョブを操作",
   "command.wrkjob.title": "ジョブを操作",
+  "command.wrkmsgw.title": "応答待ちのジョブの処理",
   "command.wrksbs.title": "サブシステムを操作",
   "command.wrksplf.title": "スプール・ファイルを操作",
   "command.wrkusrjob.title": "ユーザー・ジョブを操作",
@@ -75,6 +77,7 @@
   "config.quickStartMenu.items.description": "ラベルの横に表示される任意の補足テキスト。",
   "config.quickStartMenu.items.icon": "任意の codicon 名（`$()` は不要）。例: `server-process`。",
   "config.quickStartMenu.items.label": "このメニュー項目に表示されるテキスト。",
+  "config.waitingMessageQueues.description": "**応答待ちのジョブの処理** が、MSGW 状態の各ジョブが待っているメッセージを探すメッセージ・キュー (`ライブラリー/名前` 形式)。`QSYS/QSYSOPR` は常に読み取られます。存在しないキューや読み取れないキューは警告を表示してスキップされます。",
   "description": "IBM i 用ファイル・システム",
   "displayName": "IBM i FS"
 }

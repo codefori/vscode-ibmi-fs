@@ -31,6 +31,7 @@
   "command.refreshObject.title": "Atualizar objeto",
   "command.refreshWrkactjob.title": "Atualizar trabalhos ativos",
   "command.refreshWrkjob.title": "Atualizar informações do trabalho",
+  "command.refreshWrkmsgw.title": "Atualizar jobs aguardando resposta",
   "command.refreshWrksbs.title": "Atualizar subsistemas",
   "command.refreshWrksplf.title": "Atualizar arquivos spool",
   "command.refreshWrkusrjob.title": "Atualizar trabalhos do usuário",
@@ -66,6 +67,7 @@
   "command.uploadSavf.title": "Enviar arquivo de salvamento",
   "command.wrkactjob.title": "Trabalhar com trabalhos ativos",
   "command.wrkjob.title": "Trabalhar com trabalho",
+  "command.wrkmsgw.title": "Trabalhar com jobs aguardando resposta",
   "command.wrksbs.title": "Trabalhar com subsistemas",
   "command.wrksplf.title": "Trabalhar com arquivos spool",
   "command.wrkusrjob.title": "Trabalhar com trabalhos do usuário",
@@ -75,6 +77,7 @@
   "config.quickStartMenu.items.description": "Texto secundário opcional exibido ao lado do rótulo.",
   "config.quickStartMenu.items.icon": "Nome de codicon opcional (sem `$()`), por exemplo, `server-process`.",
   "config.quickStartMenu.items.label": "Texto exibido para esta entrada de menu.",
+  "config.waitingMessageQueues.description": "Filas de mensagens, no formato `BIBLIOTECA/NOME`, em que **Trabalhar com jobs aguardando resposta** procura a mensagem que cada job em MSGW está aguardando, além de `QSYS/QSYSOPR`, que é sempre lida. Filas que não existem ou não podem ser lidas são ignoradas com um aviso.",
   "description": "Sistema de arquivos para IBM i",
   "displayName": "IBM i FS"
 }

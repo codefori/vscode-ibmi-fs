@@ -418,6 +418,17 @@
         "icon": "$(refresh)"
       },
       {
+        "command": "vscode-ibmi-fs.wrkmsgw",
+        "title": "%command.wrkmsgw.title%",
+        "category": "FS Quick Start"
+      },
+      {
+        "command": "vscode-ibmi-fs.refreshWrkmsgw",
+        "title": "%command.refreshWrkmsgw.title%",
+        "category": "IBM i FS",
+        "icon": "$(refresh)"
+      },
+      {
         "command": "vscode-ibmi-fs.rowAction.wrkJob",
         "title": "%command.rowAction.wrkJob.title%",
         "category": "IBM i FS"
@@ -676,6 +687,11 @@
           "group": "navigation@1"
         },
         {
+          "command": "vscode-ibmi-fs.refreshWrkmsgw",
+          "when": "activeWebviewPanelId == 'wrkmsgwView'",
+          "group": "navigation@1"
+        },
+        {
           "command": "vscode-ibmi-fs.showWrkjobActions",
           "when": "activeWebviewPanelId == 'wrkjobView'",
           "group": "navigation@2"
@@ -919,87 +935,87 @@
       "webview/context": [
         {
           "command": "vscode-ibmi-fs.rowAction.wrkJob",
-          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs)View$/) && webviewSection == fastTableRow && ftAction_wrkJob",
+          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs|wrkmsgw)View$/) && webviewSection == fastTableRow && ftAction_wrkJob",
           "group": "1_open@1"
         },
         {
           "command": "vscode-ibmi-fs.rowAction.sbsDetail",
-          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs)View$/) && webviewSection == fastTableRow && ftAction_sbsDetail",
+          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs|wrkmsgw)View$/) && webviewSection == fastTableRow && ftAction_sbsDetail",
           "group": "1_open@2"
         },
         {
           "command": "vscode-ibmi-fs.rowAction.openSpool",
-          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs)View$/) && webviewSection == fastTableRow && ftAction_openSpool",
+          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs|wrkmsgw)View$/) && webviewSection == fastTableRow && ftAction_openSpool",
           "group": "1_open@3"
         },
         {
           "command": "vscode-ibmi-fs.rowAction.chgMsgd",
-          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs)View$/) && webviewSection == fastTableRow && ftAction_chgMsgd",
+          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs|wrkmsgw)View$/) && webviewSection == fastTableRow && ftAction_chgMsgd",
           "group": "1_open@4"
         },
         {
           "command": "vscode-ibmi-fs.rowAction.reply",
-          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs)View$/) && webviewSection == fastTableRow && ftAction_reply",
+          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs|wrkmsgw)View$/) && webviewSection == fastTableRow && ftAction_reply",
           "group": "1_open@5"
         },
         {
           "command": "vscode-ibmi-fs.rowAction.hldJob",
-          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs)View$/) && webviewSection == fastTableRow && ftAction_hldJob",
+          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs|wrkmsgw)View$/) && webviewSection == fastTableRow && ftAction_hldJob",
           "group": "2_actions@1"
         },
         {
           "command": "vscode-ibmi-fs.rowAction.holdJob",
-          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs)View$/) && webviewSection == fastTableRow && ftAction_holdJob",
+          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs|wrkmsgw)View$/) && webviewSection == fastTableRow && ftAction_holdJob",
           "group": "2_actions@2"
         },
         {
           "command": "vscode-ibmi-fs.rowAction.rlsJob",
-          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs)View$/) && webviewSection == fastTableRow && ftAction_rlsJob",
+          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs|wrkmsgw)View$/) && webviewSection == fastTableRow && ftAction_rlsJob",
           "group": "2_actions@3"
         },
         {
           "command": "vscode-ibmi-fs.rowAction.releaseJob",
-          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs)View$/) && webviewSection == fastTableRow && ftAction_releaseJob",
+          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs|wrkmsgw)View$/) && webviewSection == fastTableRow && ftAction_releaseJob",
           "group": "2_actions@4"
         },
         {
           "command": "vscode-ibmi-fs.rowAction.debugJob",
-          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs)View$/) && webviewSection == fastTableRow && ftAction_debugJob",
+          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs|wrkmsgw)View$/) && webviewSection == fastTableRow && ftAction_debugJob",
           "group": "2_actions@5"
         },
         {
           "command": "vscode-ibmi-fs.rowAction.genPdf",
-          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs)View$/) && webviewSection == fastTableRow && ftAction_genPdf",
+          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs|wrkmsgw)View$/) && webviewSection == fastTableRow && ftAction_genPdf",
           "group": "2_actions@6"
         },
         {
           "command": "vscode-ibmi-fs.rowAction.endJob",
-          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs)View$/) && webviewSection == fastTableRow && ftAction_endJob",
+          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs|wrkmsgw)View$/) && webviewSection == fastTableRow && ftAction_endJob",
           "group": "9_destructive@1"
         },
         {
           "command": "vscode-ibmi-fs.rowAction.endSbs",
-          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs)View$/) && webviewSection == fastTableRow && ftAction_endSbs",
+          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs|wrkmsgw)View$/) && webviewSection == fastTableRow && ftAction_endSbs",
           "group": "9_destructive@2"
         },
         {
           "command": "vscode-ibmi-fs.rowAction.delPdf",
-          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs)View$/) && webviewSection == fastTableRow && ftAction_delPdf",
+          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs|wrkmsgw)View$/) && webviewSection == fastTableRow && ftAction_delPdf",
           "group": "9_destructive@3"
         },
         {
           "command": "vscode-ibmi-fs.rowAction.delSpool",
-          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs)View$/) && webviewSection == fastTableRow && ftAction_delSpool",
+          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs|wrkmsgw)View$/) && webviewSection == fastTableRow && ftAction_delSpool",
           "group": "9_destructive@4"
         },
         {
           "command": "vscode-ibmi-fs.rowAction.rmvMsgd",
-          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs)View$/) && webviewSection == fastTableRow && ftAction_rmvMsgd",
+          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs|wrkmsgw)View$/) && webviewSection == fastTableRow && ftAction_rmvMsgd",
           "group": "9_destructive@5"
         },
         {
           "command": "vscode-ibmi-fs.rowAction.remove",
-          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs)View$/) && webviewSection == fastTableRow && ftAction_remove",
+          "when": "(webviewId == 'vscode-ibmi-fs.editor' || webviewId =~ /^(wrkjob|wrkactjob|wrkusrjob|wrksplf|wrksbs|wrkmsgw)View$/) && webviewSection == fastTableRow && ftAction_remove",
           "group": "9_destructive@6"
         }
       ]
@@ -1044,6 +1060,17 @@
                 "markdownDescription": "%config.quickStartMenu.items.args%"
               }
             }
+          }
+        },
+        "vscode-ibmi-fs.waitingMessageQueues": {
+          "type": "array",
+          "scope": "window",
+          "default": [],
+          "markdownDescription": "%config.waitingMessageQueues.description%",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z$#@][A-Za-z0-9_$#@.]{0,9}/[A-Za-z$#@][A-Za-z0-9_$#@.]{0,9}$",
+            "patternErrorMessage": "LIBRARY/NAME"
           }
         }
       }

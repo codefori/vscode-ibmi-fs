@@ -199,6 +199,49 @@ export namespace JobOperations {
   };
 
   /**
+   * Password used to attach the debugger, kept in memory only (never persisted).
+   * It is bound to the connection it was entered for (host + user), so a different
+   * connection never reuses it, and it is dropped on disconnect.
+   */
+  let debugPassword: { key: string; value: string } | undefined;
+
+  /** Forget the cached debug password */
+  export const clearDebugPassword = () => {
+    debugPassword = undefined;
+  };
+
+  /**
+   * Clear the cached debug password whenever Code for IBM i disconnects
+   * @param context - The extension context, used to subscribe to the connection events
+   */
+  export const registerDebugPasswordCleanup = (context: vscode.ExtensionContext) => {
+    getInstance()?.subscribe(context, "disconnected", "Clear IBM i FS debug password", clearDebugPassword);
+  };
+
+  /**
+   * Get the password for the debug session: the cached one for this connection,
+   * or ask the user for it the first time
+   * @returns The password, or undefined if the user cancelled the prompt
+   */
+  const getDebugPassword = async (host: string, user: string): Promise<string | undefined> => {
+    const key = `${host}|${user}`;
+    if (debugPassword?.key === key) {
+      return debugPassword.value;
+    }
+
+    const value = await vscode.window.showInputBox({
+      password: true,
+      ignoreFocusOut: true,
+      prompt: vscode.l10n.t("Password for user profile {0} is required to debug. It is kept in memory only until you disconnect.", user)
+    });
+
+    if (value) {
+      debugPassword = { key, value };
+    }
+    return value || undefined;
+  };
+
+  /**
    * Debug a job
    * Attaches the debugger to an active job
    * @param jobId - Job identifier containing the qualified job name
@@ -216,14 +259,21 @@ export namespace JobOperations {
     try {
 
       const dbgjob = job.job
+      const user = connection.currentUser.toUpperCase();
+
+      const password = await getDebugPassword(connection.currentHost, user);
+      if (!password) {
+        // Prompt cancelled: nothing to start
+        return false;
+      }
 
       // Start debug session
       const debugConfig: vscode.DebugConfiguration = {
         type: "IBMiDebug",
         request: "attach",
         name: `IBM i Debug: Attach to job ${dbgjob}`,
-        user: connection.currentUser.toUpperCase(),
-        password: "${command:AskForPassword}",
+        user,
+        password,
         host: connection.currentHost,
         port: connection.getConfig().debugPort,
         jobId: dbgjob
@@ -237,12 +287,15 @@ export namespace JobOperations {
         );
         return true;
       } else {
+        // The password may be wrong: ask for it again next time
+        clearDebugPassword();
         vscode.window.showErrorMessage(
           vscode.l10n.t("Failed to start debug session for job {0}", dbgjob)
         );
         return false;
       }
     } catch (error) {
+      clearDebugPassword();
       vscode.window.showErrorMessage(
         vscode.l10n.t("Error starting debug session: {0}", String(error))
       );

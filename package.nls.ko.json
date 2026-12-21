@@ -31,6 +31,7 @@
   "command.refreshObject.title": "오브젝트 새로 고침",
   "command.refreshWrkactjob.title": "활성 작업 새로 고침",
   "command.refreshWrkjob.title": "작업 정보 새로 고침",
+  "command.refreshWrkmsgw.title": "응답 대기 중인 작업 새로 고침",
   "command.refreshWrksbs.title": "서브시스템 새로 고침",
   "command.refreshWrksplf.title": "스풀 파일 새로 고침",
   "command.refreshWrkusrjob.title": "사용자 작업 새로 고침",
@@ -66,6 +67,7 @@
   "command.uploadSavf.title": "세이브 파일 업로드",
   "command.wrkactjob.title": "활성 작업 관리",
   "command.wrkjob.title": "작업 관리",
+  "command.wrkmsgw.title": "응답 대기 중인 작업 관리",
   "command.wrksbs.title": "서브시스템 관리",
   "command.wrksplf.title": "스풀 파일 관리",
   "command.wrkusrjob.title": "사용자 작업 관리",
@@ -75,6 +77,7 @@
   "config.quickStartMenu.items.description": "레이블 옆에 표시되는 선택적 보조 텍스트입니다.",
   "config.quickStartMenu.items.icon": "선택적 codicon 이름(`$()` 제외), 예: `server-process`.",
   "config.quickStartMenu.items.label": "이 메뉴 항목에 표시되는 텍스트입니다.",
+  "config.waitingMessageQueues.description": "**응답 대기 중인 작업 관리**에서 MSGW 상태인 각 작업이 기다리는 메시지를 찾을 메시지 큐(`라이브러리/이름` 형식)입니다. `QSYS/QSYSOPR`는 항상 읽습니다. 존재하지 않거나 읽을 수 없는 큐는 경고와 함께 건너뜁니다.",
   "description": "IBM i용 파일 시스템",
   "displayName": "IBM i FS"
 }

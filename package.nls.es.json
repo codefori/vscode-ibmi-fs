@@ -31,6 +31,7 @@
   "command.refreshObject.title": "Actualizar objeto",
   "command.refreshWrkactjob.title": "Actualizar trabajos activos",
   "command.refreshWrkjob.title": "Actualizar información del trabajo",
+  "command.refreshWrkmsgw.title": "Actualizar trabajos en espera de respuesta",
   "command.refreshWrksbs.title": "Actualizar subsistemas",
   "command.refreshWrksplf.title": "Actualizar archivos *spooled*",
   "command.refreshWrkusrjob.title": "Actualizar trabajos de usuario",
@@ -66,6 +67,7 @@
   "command.uploadSavf.title": "Subir archivo de respaldo",
   "command.wrkactjob.title": "Trabajar con trabajos activos",
   "command.wrkjob.title": "Trabajar con un trabajo",
+  "command.wrkmsgw.title": "Trabajar con trabajos en espera de respuesta",
   "command.wrksbs.title": "Trabajar con subsistemas",
   "command.wrksplf.title": "Trabajar con archivos *spooled*",
   "command.wrkusrjob.title": "Trabajar con trabajos de usuario",
@@ -75,6 +77,7 @@
   "config.quickStartMenu.items.description": "Texto secundario opcional mostrado junto a la etiqueta.",
   "config.quickStartMenu.items.icon": "Nombre de codicon opcional (sin `$()`), p. ej. `server-process`.",
   "config.quickStartMenu.items.label": "Texto mostrado para esta entrada de menú.",
+  "config.waitingMessageQueues.description": "Colas de mensajes, con el formato `BIBLIOTECA/NOMBRE`, en las que **Trabajar con trabajos en espera de respuesta** busca el mensaje que espera cada trabajo en MSGW, además de `QSYS/QSYSOPR`, que siempre se lee. Las colas que no existen o no se pueden leer se omiten con un aviso.",
   "description": "Sistema de archivos para IBM i",
   "displayName": "IBM i FS"
 }

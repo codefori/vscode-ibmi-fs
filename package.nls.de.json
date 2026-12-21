@@ -31,6 +31,7 @@
   "command.refreshObject.title": "Objekt aktualisieren",
   "command.refreshWrkactjob.title": "Aktive Jobs aktualisieren",
   "command.refreshWrkjob.title": "Jobinformationen aktualisieren",
+  "command.refreshWrkmsgw.title": "Auf Antwort wartende Jobs aktualisieren",
   "command.refreshWrksbs.title": "Subsysteme aktualisieren",
   "command.refreshWrksplf.title": "Spool‑Dateien aktualisieren",
   "command.refreshWrkusrjob.title": "Benutzerjobs aktualisieren",
@@ -66,6 +67,7 @@
   "command.uploadSavf.title": "Savefile hochladen",
   "command.wrkactjob.title": "Mit aktiven Jobs arbeiten",
   "command.wrkjob.title": "Mit Job arbeiten",
+  "command.wrkmsgw.title": "Mit Jobs arbeiten, die auf eine Antwort warten",
   "command.wrksbs.title": "Mit Subsystemen arbeiten",
   "command.wrksplf.title": "Mit Spool‑Dateien arbeiten",
   "command.wrkusrjob.title": "Mit Benutzerjobs arbeiten",
@@ -75,6 +77,7 @@
   "config.quickStartMenu.items.description": "Optionaler Zusatztext neben dem Label.",
   "config.quickStartMenu.items.icon": "Optionaler Codicon-Name (ohne `$()`), z. B. `server-process`.",
   "config.quickStartMenu.items.label": "Angezeigter Text für diesen Menüeintrag.",
+  "config.waitingMessageQueues.description": "Nachrichtenwarteschlangen im Format `BIBLIOTHEK/NAME`, in denen **Mit Jobs arbeiten, die auf eine Antwort warten** die Nachricht sucht, auf die jeder Job im Status MSGW wartet, zusätzlich zu `QSYS/QSYSOPR`, die immer gelesen wird. Nicht vorhandene oder nicht lesbare Warteschlangen werden mit einer Warnung übersprungen.",
   "description": "Dateisystem für IBM i",
   "displayName": "IBM i FS"
 }
