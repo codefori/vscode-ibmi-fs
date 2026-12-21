@@ -104,7 +104,7 @@ export default class ObjectProvider implements vscode.CustomEditorProvider<Base>
       await entry.document.fetch();
       // Documents without generateTableUpdate fall back to a full page rebuild, which
       // costs them the scroll position every interval — see applyUpdate.
-      await ObjectProvider.applyUpdate(entry.document, entry.panel);
+      await ObjectProvider.applyUpdate(entry.document, entry.panel, undefined, true);
     } finally {
       ObjectProvider._refreshing.delete(key);
     }
@@ -125,8 +125,10 @@ export default class ObjectProvider implements vscode.CustomEditorProvider<Base>
    * @param document - The document holding the fresh data
    * @param panel - The panel showing it
    * @param tableId - Which table to patch, for documents hosting more than one
+   * @param refreshStatic - Whether the whole document was fetched again (auto-refresh): the
+   * rest of the page (tab badges, detail panels) is then brought in step too, see below
    */
-  private static async applyUpdate(document: Base, panel: vscode.WebviewPanel, tableId?: string): Promise<void> {
+  private static async applyUpdate(document: Base, panel: vscode.WebviewPanel, tableId?: string, refreshStatic = false): Promise<void> {
     const update = document.generateTableUpdate?.(tableId);
     // A document hosting several tables returns one message per table; each one is filtered
     // on its own tableId by the page, so the order doesn't matter.
@@ -134,6 +136,12 @@ export default class ObjectProvider implements vscode.CustomEditorProvider<Base>
     if (updates.length > 0) {
       for (const message of updates) {
         await panel.webview.postMessage(message);
+      }
+      // Patching the rows leaves the tab badges and the detail panels (e.g. the current
+      // number of messages of a data queue) as they were first rendered: hand the page the
+      // fresh markup, from which it takes the badges and the panels without a table.
+      if (refreshStatic) {
+        await panel.webview.postMessage({ command: 'refreshStatic', html: document.generateHTML() });
       }
       return;
     }

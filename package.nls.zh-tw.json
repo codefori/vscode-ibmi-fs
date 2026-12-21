@@ -31,6 +31,7 @@
   "command.refreshObject.title": "重新整理物件",
   "command.refreshWrkactjob.title": "重新整理活動作業",
   "command.refreshWrkjob.title": "重新整理作業資訊",
+  "command.refreshWrkmsgw.title": "重新整理等待回覆的工作",
   "command.refreshWrksbs.title": "重新整理子系統",
   "command.refreshWrksplf.title": "重新整理 Spool 檔",
   "command.refreshWrkusrjob.title": "重新整理使用者作業",
@@ -66,6 +67,7 @@
   "command.uploadSavf.title": "上傳保存檔",
   "command.wrkactjob.title": "處理活動作業",
   "command.wrkjob.title": "處理作業",
+  "command.wrkmsgw.title": "處理等待回覆的工作",
   "command.wrksbs.title": "處理子系統",
   "command.wrksplf.title": "處理 Spool 檔",
   "command.wrkusrjob.title": "處理使用者作業",
@@ -75,6 +77,7 @@
   "config.quickStartMenu.items.description": "顯示在標籤旁邊的選用輔助文字。",
   "config.quickStartMenu.items.icon": "選用的 codicon 名稱（不含 `$()`），例如 `server-process`。",
   "config.quickStartMenu.items.label": "此選單項目顯示的文字。",
+  "config.waitingMessageQueues.description": "**處理等待回覆的工作** 用來尋找每個 MSGW 狀態工作所等待訊息的訊息佇列（格式為 `程式庫/名稱`），`QSYS/QSYSOPR` 一律會讀取。不存在或無法讀取的佇列會略過並顯示警告。",
   "description": "IBM i 檔案系統",
   "displayName": "IBM i FS"
 }

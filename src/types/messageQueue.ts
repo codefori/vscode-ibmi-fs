@@ -21,10 +21,11 @@ import { IBMiObject } from '@halcyontech/vscode-ibmi-types';
 import { getInstance } from "../ibmi";
 import { Tools } from '@halcyontech/vscode-ibmi-types/api/Tools';
 import { getProtected, executeSqlIfExists, getCLError } from "../tools";
-import { generateFastTable, generateFastTableUpdate, FastTableColumn, FastTableUpdate, RowActions } from "../ibmi";
+import { generateFastTable, generateFastTableUpdate, FastTableColumn, FastTableUpdate, RowActions, supportsRowActions } from "../ibmi";
 import * as vscode from 'vscode';
 import ObjectProvider from "../objectProvider";
 import { Links } from "../links";
+import { JobOperations } from "../commonOperations";
 
 /**
  * Namespace containing actions for Message Queue objects
@@ -277,6 +278,21 @@ interface Entry {
   msgkey: string
 }
 
+/** Whether the message is an INQUIRY still waiting for a reply, the only kind that can be answered */
+const isAwaitingReply = (e: Entry) =>
+  e.msgtype === 'INQUIRY' && (!e.reply || e.reply === 'null' || e.reply.trim() === '');
+
+/**
+ * Whether the job that sent the message can be debugged: only while it waits for the reply,
+ * since then it is surely still active (in MSGW), and only with a qualified job name
+ */
+const canDebugJob = (e: Entry) =>
+  isAwaitingReply(e) && /^\d{6}\/[^/]+\/[^/]+$/.test(e.job.trim());
+
+/** Query string of the row's actions, read back by `handleAction` */
+const rowArgs = (e: Entry) =>
+  `entry=${encodeURIComponent(JSON.stringify({ msgkey: e.msgkey, msgid: e.msgid, job: e.job.trim() }))}`;
+
 /**
  * Message Queue (MSGQ) object class
  * Handles display of IBM i Message Queue contents
@@ -353,7 +369,7 @@ export default class Msgq extends Base {
           X.FROM_USER,
           X.FROM_JOB,
           X.MESSAGE_SECOND_LEVEL_TEXT,
-          X.MESSAGE_KEY,
+          HEX(X.MESSAGE_KEY) AS MESSAGE_KEY, -- BINARY(4): as hex text, ready for SNDRPY MSGKEY(x'...')
           Y.MESSAGE_TEXT AS REPLY,
           x.MESSAGE_TYPE
         FROM TABLE (
@@ -396,11 +412,26 @@ export default class Msgq extends Base {
    * patched rows no longer line up with the header still on screen.
    */
   private getColumns(): FastTableColumn<Entry>[] {
+    // Messages still waiting for a reply stand out in bold
+    const emphasize = (e: Entry, text: string) => {
+      const value = Links.escapeHtml(text);
+      return isAwaitingReply(e) ? `<strong>${value}</strong>` : value;
+    };
+    // The reply cell offers a Reply button while the message waits for one. When the base
+    // extension predates row actions, the fallback Actions column already carries that button.
+    const showReplyButton = supportsRowActions();
+    const replyCell = (e: Entry) => {
+      if (showReplyButton && isAwaitingReply(e)) {
+        return `<vscode-button appearance="primary" href="${Links.escapeHtml(`action:reply?${rowArgs(e)}`)}">${Links.escapeHtml(vscode.l10n.t("Reply"))}</vscode-button>`;
+      }
+      return e.reply && e.reply !== 'null' ? Links.escapeHtml(e.reply) : '';
+    };
+
     return [
-      { title: vscode.l10n.t("MSGID"), getValue: e => e.msgid, width: "0.5fr" },
-      { title: vscode.l10n.t("First Level"), getValue: e => e.msgtxt1, width: "1fr"},
+      { title: vscode.l10n.t("MSGID"), getValue: e => emphasize(e, e.msgid), width: "0.5fr" },
+      { title: vscode.l10n.t("First Level"), getValue: e => emphasize(e, e.msgtxt1), width: "1fr"},
       { title: vscode.l10n.t("Second Level"), getValue: e => e.msgtxt2.replaceAll('&N','\n').replaceAll('&B','\n\t').replaceAll('&P','\n\t'), width: "0.3fr", collapsible: true },
-      { title: vscode.l10n.t("Reply"), getValue: e => e.reply, width: "0.3fr"},
+      { title: vscode.l10n.t("Answer"), getValue: replyCell, width: "0.3fr"},
       { title: vscode.l10n.t("Sev."), getValue: e => String(e.severity), width: "0.2fr" },
       { title: vscode.l10n.t("Timestamp"), getValue: e => e.timestamp, width: "0.7fr" },
       { title: vscode.l10n.t("Job"), getValue: e => Links.jobLink(e.job), width: "1fr" },
@@ -411,15 +442,20 @@ export default class Msgq extends Base {
   /** Row actions, offered through the row's context menu; shared by the render and the update. */
   private getRowActions(): RowActions<Entry> {
     return {
-      getArgs: e => `entry=${encodeURIComponent(JSON.stringify({ msgkey: e.msgkey, msgid: e.msgid, msgtxt: e.msgtxt1 }))}`,
+      getArgs: rowArgs,
       fallbackWidth: "0.5fr",
       actions: [
         {
           action: "reply",
           label: vscode.l10n.t("Reply"),
           primary: true,
-          // Only INQUIRY messages still waiting for a reply can be answered
-          visible: e => e.msgtype === 'INQUIRY' && (!e.reply || e.reply === 'null' || e.reply.trim() === '')
+          visible: isAwaitingReply
+        },
+        {
+          // Context menu only: never run by a double click, which stays on Reply
+          action: "debugJob",
+          label: vscode.l10n.t("Debug"),
+          visible: canDebugJob
         }
       ]
     };
@@ -537,8 +573,11 @@ export default class Msgq extends Base {
           return { rerender: true };
         }
       }
+    } else if (uri.path === "debugJob" && entry.job) {
+      // Attach the debugger to the job that sent the message
+      await JobOperations.debugJob({ job: entry.job });
     }
-    
+
     return {};
   }
 

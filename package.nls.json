@@ -31,6 +31,7 @@
   "command.refreshObject.title": "Refresh Object",
   "command.refreshWrkactjob.title": "Refresh Active Jobs",
   "command.refreshWrkjob.title": "Refresh Job Information",
+  "command.refreshWrkmsgw.title": "Refresh Jobs Waiting for a Reply",
   "command.refreshWrksbs.title": "Refresh Subsystems",
   "command.refreshWrksplf.title": "Refresh Spooled Files",
   "command.refreshWrkusrjob.title": "Refresh User Jobs",
@@ -66,6 +67,7 @@
   "command.uploadSavf.title": "Upload Save File",
   "command.wrkactjob.title": "Work with Active Jobs",
   "command.wrkjob.title": "Work with Job",
+  "command.wrkmsgw.title": "Work with Jobs Waiting for a Reply",
   "command.wrksbs.title": "Work with Subsystems",
   "command.wrksplf.title": "Work with Spooled Files",
   "command.wrkusrjob.title": "Work with User Jobs",
@@ -75,6 +77,7 @@
   "config.quickStartMenu.items.description": "Optional secondary text shown next to the label.",
   "config.quickStartMenu.items.icon": "Optional codicon name (without `$()`), e.g. `server-process`.",
   "config.quickStartMenu.items.label": "Text shown for this menu entry.",
+  "config.waitingMessageQueues.description": "Message queues, as `LIBRARY/NAME`, searched by **Work with Jobs Waiting for a Reply** for the message each job in MSGW is waiting on, in addition to `QSYS/QSYSOPR`, which is always read. Queues that don't exist or can't be read are skipped with a warning.",
   "description": "File system provider for IBM i QSYS",
   "displayName": "IBM i FileSystem"
 }

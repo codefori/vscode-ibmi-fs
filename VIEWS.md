@@ -6,6 +6,7 @@ This document provides detailed information about all interactive views availabl
 
 - [Display Object Information (DSPOBJ)](#display-object-information-dspobj)
 - [Work with Active Jobs (WRKACTJOB)](#work-with-active-jobs-wrkactjob)
+- [Work with Jobs Waiting for a Reply (WRKMSGW)](#work-with-jobs-waiting-for-a-reply-wrkmsgw)
 - [Work with Job (WRKJOB)](#work-with-job-wrkjob)
 - [Work with Spooled Files (WRKSPLF)](#work-with-spooled-files-wrksplf)
 - [Work with User Jobs (WRKUSRJOB)](#work-with-user-jobs-wrkusrjob)
@@ -129,6 +130,57 @@ For each active job (except subsystem jobs):
 
 **SQL Services Used:**
 - `QSYS2.ACTIVE_JOB_INFO` - Active job information with detailed statistics
+
+---
+
+## Work with Jobs Waiting for a Reply (WRKMSGW)
+
+**Command:** `vscode-ibmi-fs.wrkmsgw`
+
+### Overview
+
+Lists the active jobs in **MSGW** status, each with the inquiry message it is waiting on, so they can be answered or investigated from a single place.
+
+### How to Access
+
+1. **From FS Quick Start Menu:** Click "FS Quick Start" in the status bar → Select "WRKMSGW"
+2. **From Command Palette:** `FS Quick Start: Work with Jobs Waiting for a Reply`
+
+### Features
+
+#### Job List Display
+One row per job in MSGW:
+- **Job** - Job name (format: number/user/name), linked to WRKJOB
+- **User** - Authorization name
+- **Subsystem** - Subsystem the job runs in, linked to its description
+- **MSGID**, **First Level**, **Second Level** - The message the job is waiting on
+- **Answer** - Reply button
+- **Sev.**, **Timestamp** - Severity and time of the message
+- **Message Queue** - Queue holding the message, linked to its view
+
+The message is looked up in `QSYS/QSYSOPR` and in the queues listed in the `vscode-ibmi-fs.waitingMessageQueues` setting (as `LIBRARY/NAME`). A job whose message is in none of them (for example an interactive job waiting on its external message queue) is still listed, marked "Message not found in the message queues read". A queue that doesn't exist or can't be read is skipped with a warning.
+
+#### Available Actions
+
+From the row's context menu (right click):
+
+1. **Reply** - Sends the reply to the message (also on double click, and with the button in the Answer column)
+2. **Details** - Opens the Work with Job (WRKJOB) view (double click when the message was not found)
+3. **Debug** - Attaches the debugger to the job
+4. **End** - Ends the job with confirmation
+
+#### Search and Filter
+- Search by job, user, subsystem, type, function, message ID, message text or message queue
+
+#### Auto-Refresh
+- Manual refresh available via toolbar button
+- Automatic refresh controlled by the `code-for-ibmi.views.autoRefreshInterval` setting (set it to 0 to disable)
+
+### Technical Details
+
+**SQL Services Used:**
+- `QSYS2.ACTIVE_JOB_INFO` - Jobs in MSGW status
+- `QSYS2.MESSAGE_QUEUE_INFO` - Inquiry messages without a reply, in each queue read
 
 ---
 

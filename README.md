@@ -82,6 +82,7 @@ Click on **"FS Quick Start"** in the status bar (bottom left) to access these co
 | 🔄 **WRKACTJOB** | Work with Active Jobs |
 | 👥 **WRKUSRJOB** | Work with User Jobs |
 | 🏢 **WRKSBS** | Work with Subsystems |
+| 🔔 **WRKMSGW** | Work with Jobs Waiting for a Reply (active jobs in MSGW and the message they wait on) |
 
 #### Customizing the menu
 

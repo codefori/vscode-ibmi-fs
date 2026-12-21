@@ -24,7 +24,9 @@ import { WrkjobActions } from './views/wrkjob';
 import { WrkactjobActions } from './views/wrkactjob';
 import { WrkusrjobActions } from './views/wrkusrjob';
 import { WrksbsActions } from './views/wrksbs';
+import { WrkmsgwActions } from './views/wrkmsgw';
 import { DocumentManager } from './documentManager';
+import { JobOperations } from './commonOperations';
 
 /**
  * A single entry of the FS Quick Start menu.
@@ -96,6 +98,7 @@ function getDefaultQuickStartMenuItems(): QuickStartMenuItem[] {
     { icon: 'list-tree', label: 'WRKACTJOB', description: vscode.l10n.t('Work with Active Jobs'), command: 'vscode-ibmi-fs.wrkactjob' },
     { icon: 'account', label: 'WRKUSRJOB', description: vscode.l10n.t('Work with User Jobs'), command: 'vscode-ibmi-fs.wrkusrjob' },
     { icon: 'organization', label: 'WRKSBS', description: vscode.l10n.t('Work with Subsystems'), command: 'vscode-ibmi-fs.wrksbs' },
+    { icon: 'bell', label: 'WRKMSGW', description: vscode.l10n.t('Work with Jobs Waiting for a Reply'), command: 'vscode-ibmi-fs.wrkmsgw' },
   ];
 }
 
@@ -493,7 +496,8 @@ async function closeRestoredRuntimePanelsOnActivate(): Promise<void> {
     'wrkactjobView',
     'wrksplfView',
     'wrkusrjobView',
-    'wrksbsView'
+    'wrksbsView',
+    'wrkmsgwView'
   ]);
 
   const tabsToClose = vscode.window.tabGroups.all
@@ -558,6 +562,9 @@ export async function activate(context: vscode.ExtensionContext) {
   // Drop restored transient panels so users don't see stale, data-less snapshots after reload.
   await closeRestoredRuntimePanelsOnActivate();
 
+  // Forget the in-memory debug password when Code for IBM i disconnects
+  JobOperations.registerDebugPasswordCleanup(context);
+
   // Register the document manager
   DocumentManager.register(context);
 
@@ -590,6 +597,7 @@ export async function activate(context: vscode.ExtensionContext) {
   WrkactjobActions.register(context);
   WrkusrjobActions.register(context);
   WrksbsActions.register(context);
+  WrkmsgwActions.register(context);
 
   // Context menu entries of the table rows (webview/context in package.json)
   registerRowActionCommands(context);

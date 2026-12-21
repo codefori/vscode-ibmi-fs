@@ -34,7 +34,8 @@ export namespace Links {
     return str && str !== 'null' ? str : undefined;
   }
 
-  function escapeHtml(value: string) {
+  /** Escape text for use in HTML content or attribute values */
+  export function escapeHtml(value: string) {
     return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
